@@ -26,6 +26,15 @@ a { color: inherit; text-decoration: none; }
   opacity: 0.025;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");
 }
+.scroll-progress {
+  position: fixed;
+  z-index: 40;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #79a741;
+}
 .nav-wrap { height: 92px; border-bottom: 1px solid var(--line); }
 .nav {
   max-width: 1180px;
@@ -148,6 +157,11 @@ h1 em, h2 em { color: #78867f; font-family: Georgia, serif; font-weight: 400; }
 .section-heading h2, .about h2 { margin: 0; font-size: clamp(42px, 5vw, 68px); line-height: 1; letter-spacing: -0.055em; }
 .section-heading > p { max-width: 350px; margin: 0 0 5px; color: var(--muted); line-height: 1.7; }
 .project-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.project-filters { display: flex; gap: 6px; }
+.filter { border: 1px solid var(--line); border-radius: 20px; padding: 8px 12px; background: transparent; color: var(--muted); font-family: "DM Mono", monospace; font-size: 10px; cursor: pointer; }
+.filter.active { background: var(--ink); color: var(--white); }
+.project-card { min-width: 0; cursor: pointer; }
+.project-card.hidden { display: none; }
 .project-card { min-width: 0; }
 .project-preview { height: 390px; border-radius: 7px; overflow: hidden; display: grid; place-items: center; }
 .preview-one { background: #b9cbbf; }
@@ -182,6 +196,31 @@ h1 em, h2 em { color: #78867f; font-family: Georgia, serif; font-weight: 400; }
 .contact h2 { margin: 0 0 38px; font-size: clamp(48px, 6vw, 78px); line-height: 1.02; letter-spacing: -.055em; }
 .contact h2 em { color: var(--lime); }
 .light { background: var(--white); color: var(--ink); }
+
+dialog {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--ink);
+  background: var(--white);
+  box-shadow: 0 30px 100px rgba(25,33,31,.24);
+}
+dialog::backdrop { background: rgba(25,33,31,.58); backdrop-filter: blur(8px); }
+.project-modal { width: min(900px, calc(100vw - 40px)); padding: 0; overflow: hidden; }
+.modal-preview { height: 360px; display: grid; place-items: center; background: #b9cbbf; }
+.modal-preview.preview-two { background: #d4cfbe; }
+.modal-preview.preview-one.commerce { background: #cad3bf; }
+.modal-content { padding: 32px 38px 38px; }
+.modal-content h2 { margin: 0 0 12px; font-size: 44px; letter-spacing: -.05em; }
+.modal-content > p:not(.kicker) { max-width: 620px; color: var(--muted); line-height: 1.7; }
+.modal-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.modal-tags span { padding: 8px 10px; border: 1px solid var(--line); border-radius: 18px; font-family: "DM Mono", monospace; font-size: 10px; }
+.modal-close { position: absolute; z-index: 2; top: 14px; right: 14px; width: 38px; height: 38px; border: 1px solid var(--line); border-radius: 50%; background: var(--white); color: var(--ink); font-size: 22px; cursor: pointer; }
+.contact-modal { width: min(540px, calc(100vw - 40px)); }
+.contact-modal form { display: flex; flex-direction: column; gap: 18px; padding: 38px; }
+.contact-modal h2 { margin: -8px 0 4px; font-size: 38px; letter-spacing: -.05em; }
+.contact-modal label { display: flex; flex-direction: column; gap: 8px; color: var(--muted); font-size: 12px; font-weight: 700; }
+.contact-modal input, .contact-modal textarea { width: 100%; border: 1px solid var(--line); border-radius: 5px; padding: 12px; background: var(--paper); color: var(--ink); font: 14px "Manrope", sans-serif; resize: vertical; }
+.contact-modal input:focus, .contact-modal textarea:focus { outline: 2px solid var(--lime); border-color: var(--ink); }
 
 footer { max-width: 1180px; height: 110px; margin: auto; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; }
 footer p { color: var(--muted); font-size: 12px; }
